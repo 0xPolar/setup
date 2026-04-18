@@ -1,5 +1,6 @@
 claude-desktop-appimage
 ghostty-nightly-bin
+macchanger
 mbpfan-git
 neovim-git
 paru

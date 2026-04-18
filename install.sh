@@ -6,101 +6,98 @@
 set -e
 
 echo "=== Switching to linux-cachyos kernel ==="
-sudo pacman -S --needed linux-cachyos linux-cachyos-headers linux-firmware
+sudo pacman -S --needed --noconfirm linux-cachyos linux-cachyos-headers linux-firmware
 
 echo ""
 echo "=== Bootstrap paru (if not present) ==="
 if ! command -v paru &>/dev/null; then
-  sudo pacman -S --needed base-devel git
+  sudo pacman -S --needed --noconfirm base-devel git
   tmp=$(mktemp -d)
   git clone https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
   (cd "$tmp/paru-bin" && makepkg -si --noconfirm)
 fi
 
 echo ""
-echo "=== Installing official repo packages ==="
-sudo pacman -S --needed \
+echo "=== Installing packages (paru handles repo + AUR transparently) ==="
+# paru falls back to pacman for repo packages; no risk of 'target not found'
+# killing the script if something's AUR-only.
+paru -S --needed --skipreview --noconfirm \
+  acpid \
+  blueman \
+  bluez \
+  bluez-utils \
   brightnessctl \
+  broadcom-wl-dkms \
+  claude-desktop-appimage \
   clang \
   cliphist \
   cmake \
+  dkms \
   docker \
   dunst \
   fastfetch \
   firefox \
   fzf \
+  ghostty-nightly-bin \
   git \
   grim \
   hypridle \
   hyprland \
   hyprlock \
   hyprpaper \
+  intel-media-driver \
   keyd \
   kitty \
+  lib32-mesa \
+  macchanger \
+  mbpfan-git \
+  mesa \
+  nano \
+  neovim-git \
+  networkmanager \
+  nm-connection-editor \
   nodejs \
   noto-fonts \
   noto-fonts-emoji \
   npm \
+  openssh \
   pamixer \
+  pavucontrol \
   pipewire \
   pipewire-pulse \
-  wireplumber \
   playerctl \
   polkit-gnome \
   polkit-kde-agent \
+  qt5-wayland \
+  qt6-wayland \
   ripgrep \
   rofi \
   rustup \
   sddm \
   slurp \
   sudo \
+  swaync \
   tailscale \
+  thermald \
   thunar \
+  tlp \
+  tlp-rdw \
+  tokyonight-gtk-theme-git \
   ttf-0xproto-nerd \
   ttf-jetbrains-mono-nerd \
   unzip \
-  waybar \
-  wl-clipboard \
-  woff2-font-awesome \
-  zip \
-  zsh \
-  broadcom-wl-dkms \
-  dkms \
-  mbpfan \
-  tlp \
-  tlp-rdw \
-  thermald \
-  acpid \
-  macchanger \
-  bluez \
-  bluez-utils \
-  blueman \
-  pavucontrol \
-  nm-connection-editor \
-  networkmanager \
-  openssh \
-  intel-media-driver \
-  mesa \
-  lib32-mesa \
-  qt5-wayland \
-  qt6-wayland \
-  xdg-desktop-portal-hyprland \
-  xdg-desktop-portal-gtk \
-  swaync \
-  nano
-
-echo ""
-echo "=== Installing AUR packages (via paru) ==="
-paru -S --needed \
-  claude-desktop-appimage \
-  ghostty-nightly-bin \
-  neovim-git \
-  tokyonight-gtk-theme-git \
   visual-studio-code-bin \
+  waybar \
   wezterm-nightly-bin \
+  wireplumber \
+  wl-clipboard \
   wlogout \
+  woff2-font-awesome \
+  xdg-desktop-portal-gtk \
+  xdg-desktop-portal-hyprland \
   zen-browser-bin \
-  mbpfan-git
+  zip \
+  zsh
 
 echo ""
 echo "=== MBP 9,2 kernel module config ==="
