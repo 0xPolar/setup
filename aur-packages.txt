@@ -1,0 +1,10 @@
+claude-desktop-appimage
+ghostty-nightly-bin
+mbpfan-git
+neovim-git
+paru
+tokyonight-gtk-theme-git
+visual-studio-code-bin
+wezterm-nightly-bin
+wlogout
+zen-browser-bin

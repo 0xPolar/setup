@@ -1,0 +1,79 @@
+* {
+    bg:        #24283b;
+    bg-dark:   #1f2335;
+    bg-darker: #1a1b26;
+    fg:        #c0caf5;
+    fg-dim:    #a9b1d6;
+    blue:      #7aa2f7;
+    cyan:      #7dcfff;
+    magenta:   #bb9af7;
+    comment:   #565f89;
+    selection: #2e3c64;
+    border:    #7aa2f7;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 600px;
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @border;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+inputbar {
+    children: [ prompt, textbox-prompt-colon, entry ];
+    background-color: @bg-dark;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0 0 10px 0;
+}
+
+prompt {
+    text-color: @blue;
+}
+
+textbox-prompt-colon {
+    expand: false;
+    str: " ";
+}
+
+entry {
+    text-color: @fg;
+    placeholder: "Search...";
+    placeholder-color: @comment;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    spacing: 4px;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg-dim;
+}
+
+element selected.normal {
+    background-color: @selection;
+    text-color: @blue;
+}
+
+element-icon {
+    size: 24px;
+    margin: 0 8px 0 0;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

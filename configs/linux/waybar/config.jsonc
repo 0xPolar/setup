@@ -1,0 +1,207 @@
+// Waybar config — migrated from yasb
+// Matches: top bar, 32px height, same widget layout
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "mpris",
+        "cpu",
+        "memory",
+        "custom/weather",
+        "disk",
+        "backlight",
+        "custom/kbd",
+        "wireplumber",
+        "network",
+	"battery",
+        "custom/notification",
+        "custom/power"
+    ],
+
+    // ── Left ─────────────────────────────────────────────────
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "\uf192",
+            "default": "\uf444",
+            "empty": "\uf444"
+        },
+        "persistent-workspaces": {
+            "*": 7
+        },
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1"
+    },
+
+    "hyprland/window": {
+        "max-length": 40,
+        "separate-outputs": true
+    },
+
+    // ── Center ───────────────────────────────────────────────
+    "clock": {
+        "format": "\uf017  {:%H:%M}",
+        "format-alt": "{:%A, %d %B %Y %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "format": {
+                "months": "<span color='#7aa2f7'><b>{}</b></span>",
+                "days": "<span color='#c0caf5'>{}</span>",
+                "weeks": "<span color='#565f89'>W{}</span>",
+                "weekdays": "<span color='#bb9af7'><b>{}</b></span>",
+                "today": "<span color='#9ece6a'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    // ── Right ────────────────────────────────────────────────
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "mpris": {
+        "format": "{player_icon} {title}",
+        "format-paused": "{status_icon} {title}",
+        "player-icons": {
+            "default": "\uf04b",
+            "spotify": "\uf1bc"
+        },
+        "status-icons": {
+            "paused": "\uf04c"
+        },
+        "max-length": 48,
+        "ignored-players": ["firefox"]
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "\uf4bc  {usage}%",
+        "format-alt": "\uf437  {avg_frequency}GHz",
+        "tooltip": true,
+        "on-click-right": "kitty -e btop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "\uefc5  {percentage}%",
+        "format-alt": "\uefc5  {used:0.1f}G / {total:0.1f}G",
+        "tooltip": true
+    },
+
+    "custom/weather": {
+        "exec": "curl -s 'wttr.in/Croydon,London?format=%c+%t' | tr -d '+'",
+        "interval": 600,
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}  {percent}%",
+        "format-icons": ["\uf185", "\uf185"],
+        "tooltip": false,
+        "scroll-step": 5,
+        "on-click": "bash -c 'cur=$(brightnessctl -m | cut -d, -f4 | tr -d %); next=$(( cur + 10 )); if [ $next -gt 100 ]; then next=10; fi; brightnessctl set ${next}%'"
+    },
+
+    "custom/kbd": {
+        "exec": "brightnessctl -d smc::kbd_backlight -m | cut -d, -f4 | tr -d %",
+        "interval": 2,
+        "format": "\uf11c  {}%",
+        "tooltip": false,
+        "on-click": "bash -c 'cur=$(brightnessctl -d smc::kbd_backlight -m | cut -d, -f4 | tr -d %); next=$(( cur + 25 )); if [ $next -gt 100 ]; then next=0; fi; brightnessctl -d smc::kbd_backlight set ${next}%'",
+        "on-scroll-up": "brightnessctl -d smc::kbd_backlight set 5%+",
+        "on-scroll-down": "brightnessctl -d smc::kbd_backlight set 5%-"
+    },
+
+    "wireplumber": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "\ueee8  muted",
+        "format-icons": ["\uf026", "\uf027", "\uf027", "\uf028"],
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "\uf0a0  {percentage_used}%",
+        "format-alt": "\uf0a0  {used} / {total}",
+        "path": "/"
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb  {signalStrength}%",
+        "format-ethernet": "\uf796  {ipaddr}",
+        "format-disconnected": "\uf071  offline",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "\uf294  {status}",
+        "format-connected": "\uf294  {device_alias}",
+        "format-disabled": "\uf294  off",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "hyprland/language": {
+        "format": "\uf11c  {short}"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "\uf0e7  {capacity}%",
+        "format-plugged": "\uf1e6  {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    "custom/notification": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "format": "{icon} {}",
+        "format-icons": {
+            "notification": "\uf476",
+            "none": "\uf476",
+            "dnd-notification": "\uf476",
+            "dnd-none": "\uf476",
+            "inhibited-notification": "\uf476",
+            "inhibited-none": "\uf476",
+            "dnd-inhibited-notification": "\uf476",
+            "dnd-inhibited-none": "\uf476"
+        },
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "tooltip": false,
+        "on-click": "wlogout"
+    }
+}
