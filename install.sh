@@ -5,19 +5,23 @@
 
 set -e
 
-echo "=== Bootstrap paru (if not present) ==="
-if ! command -v paru &>/dev/null; then
+echo "=== Full system sync first (prevents libalpm soname mismatches) ==="
+sudo pacman -Syu --noconfirm
+
+echo ""
+echo "=== Bootstrap yay (if not present) ==="
+if ! command -v yay &>/dev/null; then
   sudo pacman -S --needed --noconfirm base-devel git
   tmp=$(mktemp -d)
-  git clone https://aur.archlinux.org/paru-bin.git "$tmp/paru-bin"
-  (cd "$tmp/paru-bin" && makepkg -si --noconfirm)
+  git clone https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin"
+  (cd "$tmp/yay-bin" && makepkg -si --noconfirm)
 fi
 
 echo ""
-echo "=== Installing packages (paru handles repo + AUR transparently) ==="
-# paru falls back to pacman for repo packages; no risk of 'target not found'
+echo "=== Installing packages (yay handles repo + AUR transparently) ==="
+# yay falls back to pacman for repo packages; no risk of 'target not found'
 # killing the script if something's AUR-only.
-paru -S --needed --skipreview --noconfirm \
+yay -S --needed --noconfirm \
   acpid \
   blueman \
   bluez \
