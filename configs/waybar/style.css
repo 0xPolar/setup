@@ -1,18 +1,19 @@
-/* Waybar stylesheet — migrated from yasb Catppuccin Mocha theme */
+/* Waybar stylesheet — ported from yasb (warm-earthy / "worn leather" theme) */
 
-@define-color red #f7768e;
-@define-color yellow #e0af68;
-@define-color green #9ece6a;
-@define-color blue #7aa2f7;
-@define-color lavender #bb9af7;
-@define-color text #c0caf5;
-@define-color overlay2 #414868;
-@define-color surface2 #565f89;
-@define-color surface1 #292e42;
-@define-color base #24283b;
-@define-color mantle rgba(31, 35, 53, 0.75);
-@define-color crust rgba(26, 27, 38, 0.85);
-@define-color widget-bg #1f2335;
+@define-color red         #a84a3d;
+@define-color yellow      #b8964a;
+@define-color green       #8a7648;
+@define-color blue        #b09a62;
+@define-color lavender    #b8964a;
+@define-color text        #b09a62;
+@define-color overlay2    #6e6340;
+@define-color surface2    #2e261a;
+@define-color surface1    #221c12;
+@define-color base        #1a1610;
+@define-color mantle      #1a1610;
+@define-color crust       #15110a;
+@define-color widget-bg   #1a1610;
+@define-color accent      #8a5a20;
 
 * {
     font-family: "JetBrainsMono Nerd Font", "0xProto Nerd Font", monospace;
@@ -23,20 +24,27 @@
     padding: 0;
 }
 
+/* ── Bar ──────────────────────────────────────────────────── */
 window#waybar {
-    background-color: @mantle;
-    color: @blue;
-}
-
-tooltip {
-    background-color: @base;
-    border: 1px solid @surface1;
-    border-radius: 6px;
+    background-color: transparent;
     color: @text;
 }
 
-/* ── Module pill styling ──────────────────────────────────── */
+tooltip {
+    background-color: @crust;
+    border: 1px solid @overlay2;
+    border-radius: 8px;
+    color: @text;
+}
+
+tooltip label {
+    padding: 4px 8px;
+}
+
+/* ── Default widget container (yasb segment style) ────────── */
+#custom-home,
 #workspaces,
+#window,
 #clock,
 #cpu,
 #memory,
@@ -54,138 +62,224 @@ tooltip {
 #custom-notification,
 #custom-power {
     background-color: @widget-bg;
-    border-radius: 8px;
-    margin: 2px 2px;
-    padding: 0 10px;
-}
-
-/* ── Workspaces ───────────────────────────────────────────── */
-#workspaces button {
-    color: @blue;
-    padding: 0 4px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    min-width: 18px;
-}
-
-#workspaces button:hover {
-    color: @lavender;
-    background: rgba(255, 255, 255, 0.05);
-}
-
-#workspaces button.active {
-    color: @green;
-}
-
-#workspaces button.occupied {
-    color: @green;
-}
-
-#workspaces button.empty {
-    color: @surface2;
-}
-
-/* ── Window title ─────────────────────────────────────────── */
-#window {
-    padding: 0 8px;
+    border-top: 1px solid @overlay2;
+    border-bottom: 1px solid @overlay2;
+    border-radius: 0;
+    margin: 4px 0;
+    padding: 0 6px;
     color: @text;
 }
 
-/* ── Clock ────────────────────────────────────────────────── */
-#clock {
-    color: @blue;
+/* ── Left group: home → workspaces → window ───────────────── */
+#custom-home {
+    border-left: 1px solid @overlay2;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    padding: 0 10px;
+    margin-left: 4px;
+    color: @yellow;
 }
 
-/* ── CPU + Memory (joined pill like yasb) ─────────────────── */
+#window {
+    border-right: 1px solid @overlay2;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    padding: 0 10px;
+    color: @text;
+}
+
+/* ── Workspaces (Roman numerals, yasb pill buttons) ───────── */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    color: @text;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0 6px;
+    margin: 2px 1px;
+    min-width: 18px;
+    font-size: 14px;
+}
+
+#workspaces button:hover {
+    color: @yellow;
+    background: rgba(184, 150, 74, 0.12);
+}
+
+#workspaces button.active {
+    color: @yellow;
+    background: rgba(184, 150, 74, 0.18);
+}
+
+#workspaces button.occupied {
+    color: @yellow;
+}
+
+#workspaces button.empty {
+    color: @overlay2;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+/* ── Center: clock (yasb accent widget) ───────────────────── */
+#clock {
+    background-color: @accent;
+    color: @base;
+    border: 1px solid @overlay2;
+    border-radius: 4px;
+    margin: 4px 2px;
+    padding: 0 12px;
+    font-weight: 700;
+}
+
+/* ── Right group: joined pills ────────────────────────────── */
+
+/* tray = first in right section */
+#tray {
+    border-left: 1px solid @overlay2;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    padding: 0 8px;
+}
+
+/* mpris sits between tray and cpu/mem cluster — keep flat */
+#mpris {
+    color: @yellow;
+}
+
+#mpris.paused {
+    color: @overlay2;
+}
+
+/* cpu + memory: joined pill */
 #cpu {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
     margin-right: 0;
     padding-right: 8px;
+    color: @yellow;
 }
 
 #memory {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
     margin-left: 0;
     padding-left: 8px;
+    color: @yellow;
 }
 
-/* ── Backlight + Keyboard backlight (joined pill) ────────── */
+/* weather */
+#custom-weather {
+    color: @yellow;
+}
+
+/* disk */
+#disk {
+    color: @yellow;
+}
+
+/* backlight + kbd: joined pill */
 #backlight {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
     margin-right: 0;
     padding-right: 8px;
+    color: @yellow;
 }
 
 #custom-kbd {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
     margin-left: 0;
     padding-left: 8px;
+    color: @yellow;
 }
 
-/* ── Icons green accent (matching yasb) ───────────────────── */
-#cpu,
-#memory,
-#backlight,
-#custom-kbd,
-#disk,
-#network,
-#bluetooth,
-#language,
-#wireplumber,
-#custom-weather,
-#custom-notification {
-    color: @blue;
+/* audio */
+#wireplumber {
+    color: @yellow;
 }
 
-/* ── Network ─────────────────────────────────────────────── */
+#wireplumber.muted {
+    color: @overlay2;
+}
+
+/* network */
+#network {
+    color: @yellow;
+}
+
 #network.disconnected {
     color: @red;
 }
 
-/* ── Bluetooth ───────────────────────────────────────────── */
+/* bluetooth */
+#bluetooth {
+    color: @yellow;
+}
+
 #bluetooth.disabled {
-    color: @surface2;
+    color: @overlay2;
 }
 
-/* ── Volume ───────────────────────────────────────────────── */
-#wireplumber.muted {
-    color: @surface2;
+/* language (IME) */
+#language {
+    color: @yellow;
 }
 
-/* ── Media ────────────────────────────────────────────────── */
-#mpris {
-    color: @blue;
+/* battery states */
+#battery {
+    color: @yellow;
 }
 
-#mpris.paused {
-    color: @surface2;
-}
-
-/* ── Notification ─────────────────────────────────────────── */
-#custom-notification {
+#battery.charging,
+#battery.plugged {
     color: @green;
 }
 
-/* ── Power ────────────────────────────────────────────────── */
+#battery.warning:not(.charging) {
+    color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    animation: blink 1.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        color: @base;
+        background-color: @red;
+    }
+}
+
+/* notifications — red when unread */
+#custom-notification {
+    color: @yellow;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.notification {
+    color: @red;
+}
+
+/* power = last in right section */
 #custom-power {
-    color: @blue;
-    padding: 0 8px;
+    border-right: 1px solid @overlay2;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    padding: 0 10px;
+    margin-right: 4px;
+    color: @yellow;
 }
 
 #custom-power:hover {
-    color: @green;
+    color: @red;
 }
 
-/* ── Tray ─────────────────────────────────────────────────── */
+/* ── Tray icon effects ────────────────────────────────────── */
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
+    color: @red;
 }

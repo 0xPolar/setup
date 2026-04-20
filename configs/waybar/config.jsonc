@@ -1,13 +1,14 @@
-// Waybar config — migrated from yasb
-// Matches: top bar, 32px height, same widget layout
+// Waybar config — ported from yasb (warm-earthy, segmented pill layout)
+// Top bar, 32px, no spacing between widgets (segments join via CSS)
 {
     "layer": "top",
     "position": "top",
     "height": 32,
-    "spacing": 4,
+    "spacing": 0,
     "reload_style_on_change": true,
 
     "modules-left": [
+        "custom/home",
         "hyprland/workspaces",
         "hyprland/window"
     ],
@@ -31,12 +32,22 @@
     ],
 
     // ── Left ─────────────────────────────────────────────────
+    "custom/home": {
+        "format": "\uf015",
+        "tooltip": false,
+        "on-click": "rofi -show drun -show-icons"
+    },
+
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "active": "\uf192",
-            "default": "\uf444",
-            "empty": "\uf444"
+            "1": "I",
+            "2": "II",
+            "3": "III",
+            "4": "IV",
+            "5": "V",
+            "6": "VI",
+            "7": "VII"
         },
         "persistent-workspaces": {
             "*": 7
@@ -60,11 +71,11 @@
             "mode-mon-col": 3,
             "weeks-pos": "right",
             "format": {
-                "months": "<span color='#7aa2f7'><b>{}</b></span>",
-                "days": "<span color='#c0caf5'>{}</span>",
-                "weeks": "<span color='#565f89'>W{}</span>",
-                "weekdays": "<span color='#bb9af7'><b>{}</b></span>",
-                "today": "<span color='#9ece6a'><b><u>{}</u></b></span>"
+                "months":   "<span color='#b8964a'><b>{}</b></span>",
+                "days":     "<span color='#b09a62'>{}</span>",
+                "weeks":    "<span color='#6e6340'>W{}</span>",
+                "weekdays": "<span color='#8a5a20'><b>{}</b></span>",
+                "today":    "<span color='#a84a3d'><b><u>{}</u></b></span>"
             }
         }
     },

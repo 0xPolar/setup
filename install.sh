@@ -1,14 +1,10 @@
 #!/bin/bash
-# Setup script for CachyOS Hyprland on MacBook Pro 9,2 (13" mid-2012)
-# Adapted from drew's old Arch install (2026-04-17)
+# Setup script for Arch Hyprland on MacBook Pro 9,2 (13" mid-2012)
+# Runs after archinstall with the standard `linux` kernel.
 # Target hardware: Intel HD 4000, BCM4331 WiFi, Cirrus CS4206 audio, Apple SMC
 
 set -e
 
-echo "=== Switching to linux-cachyos kernel ==="
-sudo pacman -S --needed --noconfirm linux-cachyos linux-cachyos-headers linux-firmware
-
-echo ""
 echo "=== Bootstrap paru (if not present) ==="
 if ! command -v paru &>/dev/null; then
   sudo pacman -S --needed --noconfirm base-devel git
@@ -28,18 +24,20 @@ paru -S --needed --skipreview --noconfirm \
   bluez-utils \
   brightnessctl \
   broadcom-wl-dkms \
-  claude-desktop-appimage \
   clang \
   cliphist \
   cmake \
+  delve \
   dkms \
   docker \
   dunst \
   fastfetch \
   firefox \
   fzf \
-  ghostty-nightly-bin \
+  gdb \
   git \
+  go \
+  gopls \
   grim \
   hypridle \
   hyprland \
@@ -47,8 +45,8 @@ paru -S --needed --skipreview --noconfirm \
   hyprpaper \
   intel-media-driver \
   keyd \
-  kitty \
   lib32-mesa \
+  lldb \
   macchanger \
   mbpfan-git \
   mesa \
@@ -68,6 +66,8 @@ paru -S --needed --skipreview --noconfirm \
   playerctl \
   polkit-gnome \
   polkit-kde-agent \
+  python-pip \
+  python-pipx \
   qt5-wayland \
   qt6-wayland \
   ripgrep \
@@ -85,8 +85,9 @@ paru -S --needed --skipreview --noconfirm \
   tokyonight-gtk-theme-git \
   ttf-0xproto-nerd \
   ttf-jetbrains-mono-nerd \
+  oh-my-posh-bin \
   unzip \
-  visual-studio-code-bin \
+  uv \
   waybar \
   wezterm-nightly-bin \
   wireplumber \
@@ -136,6 +137,20 @@ sudo systemctl enable \
   sshd
 
 echo ""
+echo "=== Installing oh-my-zsh + plugins ==="
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  git clone https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+fi
+if [ ! -d "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions" ]; then
+  git clone https://github.com/zsh-users/zsh-autosuggestions \
+    "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
+fi
+if [ ! -d "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" ]; then
+  git clone https://github.com/zsh-users/zsh-syntax-highlighting \
+    "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
+fi
+
+echo ""
 echo "=== Restoring configs ==="
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p ~/.config
@@ -147,4 +162,9 @@ echo "=== Setting zsh as default shell ==="
 chsh -s /bin/zsh
 
 echo ""
+echo "=== Initializing rustup toolchain ==="
+rustup default stable || echo "(rustup: set up manually later if this failed)"
+
+echo ""
 echo "=== Done. Drop a wallpaper at ~/.config/wallpaper.jpg, then reboot. ==="
+echo "Post-reboot TODO: log out/in for zsh + docker group to take effect."

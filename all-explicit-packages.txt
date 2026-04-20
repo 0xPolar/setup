@@ -41,6 +41,7 @@ nodejs
 noto-fonts
 noto-fonts-emoji
 npm
+oh-my-posh-bin
 nm-connection-editor
 openssh
 pamixer

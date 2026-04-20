@@ -3,6 +3,7 @@ ghostty-nightly-bin
 macchanger
 mbpfan-git
 neovim-git
+oh-my-posh-bin
 paru
 tokyonight-gtk-theme-git
 visual-studio-code-bin
